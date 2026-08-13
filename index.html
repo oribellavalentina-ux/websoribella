@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Cute & Profesional</title>
+    
+<style>
+        /* 1. Sembunyikan kursor bawaan browser sepenuhnya di SEMUA elemen */
+        *, *::before, *::after {
+            cursor: none !important;
+        }
+
+        /* 2. Desain Kursor Ilustrasi Peach Mini */
+        .custom-cursor {
+            width: 28px; 
+            height: 28px;
+            
+            /* Gambar Ilustrasi Peach (Data URI SVG) */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50%2C85 C20%2C85 15%2C60 15%2C50 C15%2C25 35%2C15 50%2C15 C65%2C15 85%2C25 85%2C50 C85%2C60 80%2C85 50%2C85 Z' fill='%23FFBFA0'/%3E%3Cpath d='M50%2C15 L50%2C5' stroke='%238B5E3C' stroke-width='6'/%3E%3Cpath d='M50%2C15 C60%2C5 80%2C5 80%2C15 C80%2C25 60%2C25 50%2C15 Z' fill='%23B0D9B1'/%3E%3Cpath d='M50%2C85 C20%2C85 15%2C60 15%2C50 C15%2C25 35%2C15 50%2C15 C65%2C15 85%2C25 85%2C50 C85%2C60 80%2C85 50%2C85 Z' fill='none' stroke='%23544641' stroke-width='2'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            
+            position: fixed;
+            pointer-events: none; /* SANGAT PENTING */
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            
+            /* Bayangan lembut */
+            filter: drop-shadow(0 2px 4px rgba(84, 70, 65, 0.2));
+            
+            /* Animasi halus */
+            transition: transform 0.15s ease-out, filter 0.15s;
+        }
+
+        /* 3. Efek saat kursor diarahkan ke area yang bisa diklik (Peach membesar) */
+        .custom-cursor.hover {
+            transform: translate(-50%, -50%) scale(1.4);
+            filter: drop-shadow(0 4px 8px rgba(84, 70, 65, 0.3));
+        }
+<style>
+    /* 1. Pengatur Bagian Utama Kontak */
+    .kontak-container {
+        text-align: center;
+        padding: 40px 20px;
+        margin-top: 50px;
+        border-top: 2px dashed #FFBFA0;
+    }
+    
+    .judul-kontak {
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #544641;
+    }
+
+    /* 2. Mengatur Tata Letak Tombol Agar Berjajar Rapi & Titik Hilang */
+    .kumpulan-link {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+    }
+
+    /* 3. Desain Kotak Tombol yang Pasti Muncul & Ada Efeknya */
+    .tombol-sosmed-baru {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 24px;
+        background-color: #ffffff !important; /* Memaksa kotak berwarna putih */
+        border: 2px solid #FFBFA0 !important; /* Memaksa garis pinggir kotak muncul */
+        border-radius: 30px !important;       /* Membuat sudutnya melengkung */
+        text-decoration: none !important;
+        color: #544641 !important;
+        font-weight: bold;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        transition: all 0.3s ease !important;   /* Efek transisi halus */
+    }
+
+    /* 4. Efek Kotak Saat Disentuh Kursor (Naik & Berubah Warna) */
+    .tombol-sosmed-baru:hover {
+        background-color: #FFBFA0 !important;
+        transform: translateY(-5px) !important;
+        box-shadow: 0 8px 15px rgba(84, 70, 65, 0.2) !important;
+    }
+</style>
+      
+    </style>
+</head>
+<body>
+    
+    <!-- Google Fonts: Nunito for a rounded, cute, yet readable look -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        peach: {
+                            50: '#fff5f2',
+                            100: '#ffe5dd',
+                            200: '#ffd0c2',
+                            300: '#ffb39e',
+                            400: '#ff8a6c',
+                            500: '#ff6742',
+                        },
+                        soft: {
+                            bg: '#fffdfb',
+                            card: '#ffffff',
+                            text: '#544641',
+                            muted: '#9c8a84'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 8s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                            '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' },
+                            '100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fffdfb;
+            color: #544641;
+            overflow-x: hidden;
+            /* Custom Cute Cursor */
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' fill='%23ff8a6c' fill-opacity='0.7' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E"), auto;
+        }
+
+        button, a, input, textarea {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23ff6742' fill-opacity='0.9' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E"), pointer;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff5f2; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffd0c2; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffb39e; 
+        }
+
+        /* Varied Shapes for Cards */
+        .shape-card-1 { border-radius: 2rem 0.5rem 2rem 0.5rem; }
+        .shape-card-2 { border-radius: 0.5rem 2rem 0.5rem 2rem; }
+        .shape-card-3 { border-radius: 1.5rem; }
+
+        /* Animation Classes for JS Observer */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(255, 253, 251, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 179, 158, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-peach-200 selection:text-peach-500">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#home" class="text-2xl font-extrabold text-peach-400 flex items-center gap-2">
+                    <i class="ph-fill ph-star-four"></i> Halo!
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-soft-text hover:text-peach-400 font-semibold transition-colors duration-300">Beranda</a>
+                    <a href="#about" class="text-soft-text hover:text-peach-400 font-semibold transition-colors duration-300">Tentang</a>
+                    <a href="#education" class="text-soft-text hover:text-peach-400 font-semibold transition-colors duration-300">Pendidikan</a>
+                    <a href="#experience" class="text-soft-text hover:text-peach-400 font-semibold transition-colors duration-300">Pengalaman</a>
+                    <a href="#portfolio" class="text-soft-text hover:text-peach-400 font-semibold transition-colors duration-300">Karya</a>
+                    <a href="#contact" class="text-soft-text hover:text-peach-400 font-semibold transition-colors duration-300">Kontak</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-soft-text hover:text-peach-400 focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-soft-card border-b border-peach-100 absolute w-full shadow-lg rounded-b-3xl">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col items-center">
+                <a href="#home" class="block px-3 py-2 text-soft-text font-semibold hover:bg-peach-50 rounded-full w-full text-center">Beranda</a>
+                <a href="#about" class="block px-3 py-2 text-soft-text font-semibold hover:bg-peach-50 rounded-full w-full text-center">Tentang</a>
+                <a href="#education" class="block px-3 py-2 text-soft-text font-semibold hover:bg-peach-50 rounded-full w-full text-center">Pendidikan</a>
+                <a href="#experience" class="block px-3 py-2 text-soft-text font-semibold hover:bg-peach-50 rounded-full w-full text-center">Pengalaman</a>
+                <a href="#portfolio" class="block px-3 py-2 text-soft-text font-semibold hover:bg-peach-50 rounded-full w-full text-center">Karya</a>
+                <a href="#contact" class="block px-3 py-2 text-soft-text font-semibold hover:bg-peach-50 rounded-full w-full text-center">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Decorative Background Elements -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-20 -left-20 w-72 h-72 bg-peach-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-float" style="animation-delay: 0s;"></div>
+        <div class="absolute top-1/3 -right-20 w-96 h-96 bg-pink-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-32 left-1/4 w-80 h-80 bg-orange-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-float" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Halaman Utama (Hero Section) -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12">
+            <!-- Text Content -->
+            <div class="flex-1 text-center md:text-left reveal">
+                <div class="inline-block px-4 py-2 bg-peach-100 text-peach-500 rounded-full font-bold text-sm mb-6 border border-peach-200">
+                    👋 Selamat Datang!
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 leading-tight">
+                    Saya <span class="text-peach-400 relative">
+                        Kreator
+                        <svg class="absolute w-full h-3 -bottom-1 left-0 text-peach-200" viewBox="0 0 100 10" preserveAspectRatio="none">
+                            <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="4" fill="transparent"/>
+                        </svg>
+                    </span><br>
+                    Digital & Desainer.
+                </h1>
+                <p class="text-lg text-soft-muted mb-8 max-w-lg mx-auto md:mx-0">
+                    Menciptakan karya yang indah, fungsional, dan menyenangkan dengan standar profesional.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                    <a href="#portfolio" class="px-8 py-3 bg-peach-400 text-white font-bold rounded-full hover:bg-peach-500 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto text-center">
+                        Lihat Karya Saya
+                    </a>
+                    <a href="https://drive.google.com/file/d/1sz-Wj570P0SJQs-lf9OTZf3QafMh7SvH/view?usp=sharing" class="px-8 py-3 bg-white text-peach-400 font-bold rounded-full border-2 border-peach-200 hover:bg-peach-50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto text-center">
+                        Portofolio Saya
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Image (Blob Shape) -->
+            <div class="flex-1 flex justify-center items-center reveal">
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-peach-200 to-pink-200 animate-blob mix-blend-multiply opacity-80"></div>
+                    <div onclick="openModal('aset/me.JPG', 'Halo, ini saya!', 'Terima kasih sudah mampir ke portofolio saya. Senang berkenalan dengan Anda!')" class="absolute inset-2 bg-white animate-blob overflow-hidden border-4 border-white shadow-xl flex items-center justify-center cursor-pointer group">
+                        <img src="aset/me.JPG" alt="Foto Profil" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <!-- Efek overlay saat disorot -->
+                        <div class="absolute inset-0 bg-peach-400/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-sm">
+                            <i class="ph ph-arrows-out text-4xl text-white drop-shadow-md"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Software Icons -->
+                    <!-- Photoshop -->
+                    <div class="absolute top-8 -left-4 md:-left-8 bg-white border-[3px] border-white w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-2xl shadow-lg animate-float z-10 overflow-hidden" title="Adobe Photoshop" style="animation-delay: 0.2s;">
+                        <!-- GANTI LOGO DI SINI: Ubah link pada src="" dengan link foto logo Anda -->
+                        <img src="aset/ps.jpg" alt="Photoshop" class="w-full h-full object-cover p-1">
+                    </div>
+                    <!-- Canva -->
+                    <div class="absolute -top-2 right-8 md:right-12 bg-white border-[3px] border-white w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-full shadow-lg animate-float z-10 overflow-hidden" title="Canva" style="animation-delay: 1.5s;">
+                        <!-- GANTI LOGO DI SINI -->
+                        <img src="aset/Logo Canva.jpg" alt="Canva" class="w-full h-full object-cover p-1">
+                    </div>
+                    <!-- Adobe Illustrator -->
+                    <div class="absolute top-1/2 -right-6 md:-right-10 bg-white border-[3px] border-white w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-2xl shadow-lg animate-float z-10 overflow-hidden" title="Adobe Illustrator" style="animation-delay: 2.8s;">
+                        <!-- GANTI LOGO DI SINI -->
+                        <img src="aset/ai.jpg" alt="Illustrator" class="w-full h-full object-cover p-1">
+                    </div>
+                    <!-- CapCut -->
+                    <div class="absolute bottom-4 right-0 md:-right-2 bg-white border-[3px] border-white w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-2xl shadow-lg animate-float z-10 overflow-hidden" title="CapCut" style="animation-delay: 0.9s;">
+                        <!-- GANTI LOGO DI SINI -->
+                        <img src="aset/capcut.jpg" alt="CapCut" class="w-full h-full object-cover p-1">
+                    </div>
+                    <!-- CorelDraw -->
+                    <div class="absolute bottom-12 -left-4 md:-left-8 bg-white border-[3px] border-white w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-full shadow-lg animate-float z-10 overflow-hidden" title="CorelDraw" style="animation-delay: 3.5s;">
+                        <!-- GANTI LOGO DI SINI -->
+                        <img src="aset/corel.jpg" alt="CorelDraw" class="w-full h-full object-cover p-1">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Saya (About) -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/50 backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-extrabold text-soft-text mb-4">Tentang Saya</h2>
+                <div class="w-20 h-2 bg-peach-300 rounded-full mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 reveal">
+                    <div class="bg-peach-50 p-8 shape-card-1 border border-peach-100 shadow-sm relative">
+                        <i class="ph-fill ph-quotes text-4xl text-peach-200 absolute -top-4 -left-4 bg-white rounded-full p-2 shadow-sm"></i>
+                        <h3 class="text-2xl font-bold text-peach-500 mb-4">Hai, saya saya Oribella Clarisa Valentina!</h3>
+                        <p class="text-soft-muted mb-4 leading-relaxed">
+                            Saya adalah seorang profesional kreatif yang berdedikasi. Saya percaya bahwa desain yang baik tidak hanya harus fungsional, tetapi juga mampu membawa senyuman. 
+                        </p>
+                        <p class="text-soft-muted mb-6 leading-relaxed">
+                             Saya bersemangat dalam menerjemahkan konsep menjadi karya visual yang menarik menggunakan Adobe Illustrator, CorelDRAW, dan Photoshop. Mari jelajahi beberapa karya terbaik saya di bawah ini.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-4 py-1.5 bg-white text-peach-400 text-sm font-bold rounded-full border border-peach-100 shadow-sm">Desain UI/UX</span>
+                            <span class="px-4 py-1.5 bg-white text-peach-400 text-sm font-bold rounded-full border border-peach-100 shadow-sm">Web Development</span>
+                            <span class="px-4 py-1.5 bg-white text-peach-400 text-sm font-bold rounded-full border border-peach-100 shadow-sm">Ilustrasi</span>
+                            <span class="px-4 py-1.5 bg-white text-peach-400 text-sm font-bold rounded-full border border-peach-100 shadow-sm">Branding</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 grid grid-cols-2 gap-4 reveal">
+                    <div class="bg-white p-6 shape-card-3 shadow-sm border border-peach-50 flex flex-col items-center justify-center text-center hover:-translate-y-2 transition-transform duration-300">
+                        <i class="ph-fill ph-magic-wand text-4xl text-peach-400 mb-2"></i>
+                        <h4 class="font-bold text-soft-text">Kreatif</h4>
+                        <p class="text-xs text-soft-muted mt-1">Ide out of the box</p>
+                    </div>
+                    <div class="bg-white p-6 shape-card-2 shadow-sm border border-peach-50 flex flex-col items-center justify-center text-center hover:-translate-y-2 transition-transform duration-300 mt-8">
+                        <i class="ph-fill ph-clock-countdown text-4xl text-peach-400 mb-2"></i>
+                        <h4 class="font-bold text-soft-text">Tepat Waktu</h4>
+                        <p class="text-xs text-soft-muted mt-1">Disiplin dengan deadline</p>
+                    </div>
+                    <div class="bg-white p-6 shape-card-1 shadow-sm border border-peach-50 flex flex-col items-center justify-center text-center hover:-translate-y-2 transition-transform duration-300 -mt-8">
+                        <i class="ph-fill ph-users-three text-4xl text-peach-400 mb-2"></i>
+                        <h4 class="font-bold text-soft-text">Kolaboratif</h4>
+                        <p class="text-xs text-soft-muted mt-1">Asyik diajak diskusi</p>
+                    </div>
+                    <div class="bg-white p-6 shape-card-3 shadow-sm border border-peach-50 flex flex-col items-center justify-center text-center hover:-translate-y-2 transition-transform duration-300">
+                        <i class="ph-fill ph-sparkle text-4xl text-peach-400 mb-2"></i>
+                        <h4 class="font-bold text-soft-text">Detail</h4>
+                        <p class="text-xs text-soft-muted mt-1">Perhatian pada hal kecil</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pendidikan (Education) -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-extrabold text-soft-text mb-4">Pendidikan</h2>
+                <div class="w-20 h-2 bg-peach-300 rounded-full mx-auto"></div>
+            </div>
+
+            <div class="relative border-l-4 border-peach-100 ml-4 md:ml-0 md:border-none">
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-peach-100 -ml-0.5"></div>
+
+                <!-- Timeline Item 1 -->
+                <div class="mb-12 relative md:flex items-center justify-between w-full reveal">
+                    <div class="hidden md:block w-5/12 text-right pr-8">
+                        <h3 class="text-xl font-bold text-peach-500">SMP AL-ISLAM KRIAN</h3>
+                        <span class="inline-block px-3 py-1 bg-peach-50 text-peach-400 text-xs font-bold rounded-full mt-2">2022 - 2024</span>
+                    </div>
+                    <div class="absolute left-[-26px] md:static md:w-2/12 flex justify-center z-10">
+                        <div class="w-12 h-12 bg-white border-4 border-peach-200 rounded-full flex items-center justify-center shadow-sm">
+                            <i class="ph-fill ph-graduation-cap text-xl text-peach-400"></i>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-5/12 pl-8 md:pl-8 bg-white md:bg-transparent p-6 md:p-0 rounded-2xl md:rounded-none shadow-sm md:shadow-none border border-peach-50 md:border-none ml-4 md:ml-0 mt-4 md:mt-0 shape-card-2 md:shape-card-3">
+                        <div class="md:hidden mb-2">
+                            <h3 class="text-xl font-bold text-peach-500">SMP AL-ISLAM KRIAN</h3>
+                            <span class="inline-block px-3 py-1 bg-peach-50 text-peach-400 text-xs font-bold rounded-full mt-1">2022 - 2024</span>
+                        </div>
+                        <p class="text-soft-muted text-sm leading-relaxed">Menyelesaikan pendidikan dasar dengan baik, membangun karakter yang kuat, dan bersiap untuk melangkah ke pendidikan kejuruan.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative md:flex items-center justify-between w-full flex-row-reverse reveal">
+                    <div class="hidden md:block w-5/12 text-left pl-8">
+                        <h3 class="text-xl font-bold text-peach-500">SMK YAPALIS KRIAN</h3>
+                        <p class="text-soft-muted">Desain Komunikasi Visual</p>
+                        <span class="inline-block px-3 py-1 bg-peach-50 text-peach-400 text-xs font-bold rounded-full mt-2">2024 - Sekarang</span>
+                    </div>
+                    <div class="absolute left-[-26px] md:static md:w-2/12 flex justify-center z-10">
+                        <div class="w-12 h-12 bg-white border-4 border-peach-200 rounded-full flex items-center justify-center shadow-sm">
+                            <i class="ph-fill ph-books text-xl text-peach-400"></i>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-5/12 pl-8 md:pr-8 bg-white md:bg-transparent p-6 md:p-0 rounded-2xl md:rounded-none shadow-sm md:shadow-none border border-peach-50 md:border-none ml-4 md:ml-0 mt-4 md:mt-0 text-left md:text-right shape-card-1 md:shape-card-3">
+                         <div class="md:hidden mb-2">
+                            <h3 class="text-xl font-bold text-peach-500">SMK YAPALIS KRIAN</h3>
+                            <p class="text-soft-muted">Desain Komunikasi Visual</p>
+                            <span class="inline-block px-3 py-1 bg-peach-50 text-peach-400 text-xs font-bold rounded-full mt-1">2024 - Sekarang</span>
+                        </div>
+                        <p class="text-soft-muted text-sm leading-relaxed">Aktif dalam Organisasi Sekolah dan Ekstrakulikuler SinemaFotografi. Menjadi Sekretaris SinemaFotografi pada tahun kedua sekolah. Menjadi Tim Teknologi dan Informasi (TIK) di Organisasi Sekolah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengalaman (Experience) -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/50 backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-extrabold text-soft-text mb-4">Pengalaman Kerja</h2>
+                <div class="w-20 h-2 bg-peach-300 rounded-full mx-auto mb-6"></div>
+                <p class="text-soft-muted max-w-2xl mx-auto">Perjalanan karir saya sejauh ini, tumbuh dan belajar melalui berbagai proyek menarik.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> 
+
+                <!-- Experience Card 2 -->
+                <div class="bg-pink-50 p-6 shape-card-2 border border-pink-100 shadow-sm hover:shadow-md hover:-translate-y-2 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm border-2 border-pink-200">
+                        <i class="ph-fill ph-rocket-launch text-2xl text-pink-400"></i>
+                    </div>
+                    <span class="text-xs font-bold text-pink-400 bg-white px-3 py-1 rounded-full shadow-sm mb-3 inline-block">2024 - Sekarang</span>
+                    <h3 class="text-xl font-bold text-soft-text mb-1">FOTOGRAFI & VIDEOGRAFI</h3>
+                    <p class="text-sm font-semibold text-pink-500 mb-3">Menjadi Tim dokumentasi Sekolah</p>
+                    <p class="text-sm text-soft-muted leading-relaxed">Membantu tim sekolah untuk mendokumentasikan kegiatan kegiatan yg terjadi di sekolah seperti event, ada upacara, sekaligus jika ada job job diluar sekolah yg membutuhkan bantuan tim dokumentasi, dan lain lain.</p>
+                </div>
+
+                <!-- Experience Card 3 -->
+                <div class="bg-orange-50 p-6 shape-card-3 border border-orange-100 shadow-sm hover:shadow-md hover:-translate-y-2 transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm border-2 border-orange-200">
+                        <i class="ph-fill ph-laptop text-2xl text-orange-400"></i>
+                    </div>
+                    <span class="text-xs font-bold text-orange-400 bg-white px-3 py-1 rounded-full shadow-sm mb-3 inline-block">2025-2026 (magang)</span>
+                    <h3 class="text-xl font-bold text-soft-text mb-1">FOTOGRAFI</h3>
+                    <p class="text-sm font-semibold text-orange-500 mb-3">Memorise Studio</p>
+                    <p class="text-sm text-soft-muted leading-relaxed">Bertanggung jawab dalam pengambilan foto (fotografi komersial/acara/produk) dengan memperhatikan pencahayaan dan komposisi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Karya (Portfolio) -->
+    <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 bg-peach-50/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-extrabold text-soft-text mb-4">Karya Terbaik</h2>
+                <div class="w-20 h-2 bg-peach-300 rounded-full mx-auto mb-6"></div>
+                <p class="text-soft-muted max-w-2xl mx-auto">Beberapa proyek pilihan yang dikerjakan dengan cinta, dedikasi, dan segelas kopi.</p>
+            </div>
+
+            <!-- Kategori: Karya Fotografi -->
+            <div class="mb-16">
+                <div class="text-center mb-8 reveal">
+                    <h3 class="inline-flex items-center gap-2 px-6 py-2 bg-white text-peach-500 font-bold rounded-full shadow-sm border border-peach-100 text-xl">
+                        <i class="ph-fill ph-palette text-2xl"></i> Karya Fotografi
+                    </h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Portfolio Card 1 (Design) -->
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-peach-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal">
+                        <!-- Area foto sekarang bisa diklik semuanya -->
+                        <div onclick="openModal('aset/bunga.jpg', 'Mekar Flora Tropis', 'Keindahan bunga kuning cerah yang sedang mekar sempurna di habitat alaminya, menonjolkan detail tekstur mahkota bunga yang kontras dengan latar belakang hijau yang alami. Karya ini memperlihatkan kepekaan dalam menangkap keindahan flora lokal serta kemampuan menyajikan komposisi fotografi botani yang bersih dan menawan.')" class="w-full h-48 bg-peach-100 rounded-2xl mb-4 overflow-hidden relative flex items-center justify-center cursor-pointer">
+                            <img src="aset/bunga.jpg" alt="Aplikasi Toko Kue" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-peach-400/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-sm">
+                                <button class="bg-white text-red-500 font-bold px-4 py-2 rounded-full text-sm shadow-md pointer-events-none">Lihat Foto</button>
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2">
+                            <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Semi Makro</span>
+                            <h3 class="text-lg font-bold text-soft-text mt-1 mb-2">Mekar Flora Tropis</h3>
+                            <p class="text-sm text-soft-muted line-clamp-2">Keindahan bunga kuning cerah yang sedang mekar sempurna di habitat alaminya, menonjolkan detail tekstur mahkota bunga yang kontras dengan latar belakang hijau yang alami. Karya ini memperlihatkan kepekaan dalam menangkap keindahan flora lokal serta kemampuan menyajikan komposisi fotografi botani yang bersih dan menawan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Card 2 (Design) -->
+                    <div class="bg-white shape-card-2 p-4 shadow-sm border border-peach-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal" style="transition-delay: 100ms;">
+                        <div onclick="openModal('aset/simetri.jpg', 'Ruang Ilmu', 'Keindahan tersembunyi yang lahir dari lembaran-lembaran ilmu, di mana sebuah buku biasa diubah menjadi simbol cinta yang hangat. Melalui liputan halaman yang simetris, karya ini menyampaikan pesan bahwa literasi dan pengetahuan tidak hanya mencerdaskan pikiran, tetapi juga mampu menyentuh hati.')" class="w-full h-48 bg-pink-100 rounded-xl mb-4 overflow-hidden relative flex items-center justify-center cursor-pointer">
+                            <img src="aset/simetri.jpg" alt="Still Life" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-pink-400/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-sm">
+                                <button class="bg-white text-pink-500 font-bold px-4 py-2 rounded-full text-sm shadow-md pointer-events-none">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2">
+                            <span class="text-xs font-bold text-pink-400 uppercase tracking-wider">Still Life</span>
+                            <h3 class="text-lg font-bold text-soft-text mt-1 mb-2">Ruang Ilmu</h3>
+                            <p class="text-sm text-soft-muted line-clamp-2">Keindahan bunga kuning cerah yang sedang mekar sempurna di habitat alaminya, menonjolkan detail tekstur mahkota bunga yang kontras dengan latar belakang hijau yang alami. Karya ini memperlihatkan kepekaan dalam menangkap keindahan flora lokal serta kemampuan menyajikan komposisi fotografi botani yang bersih dan menawan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Card 3 (Design) -->
+                    <div class="bg-white shape-card-1 p-4 shadow-sm border border-peach-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal" style="transition-delay: 200ms;">
+                        <div onclick="openModal('aset/jalan.jpg', 'Langkah Senyap', 'Sebuah dinamika kehidupan perkotaan yang sunyi dan kontras. Sosok pejalan kaki yang melangkah di bawah kolong jembatan tol melambangkan perjalanan hidup seseorang yang tetap bergerak maju di tengah ruang urban yang kaku, sunyi, serta terabaikan.')" class="w-full h-48 bg-orange-100 rounded-3xl rounded-tr-sm mb-4 overflow-hidden relative flex items-center justify-center cursor-pointer">
+                            <img src="aset/jalan.jpg" alt="Street Photography" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-orange-400/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-sm">
+                                <button class="bg-white text-orange-500 font-bold px-4 py-2 rounded-full text-sm shadow-md pointer-events-none">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-wider">Street Photography</span>
+                            <h3 class="text-lg font-bold text-soft-text mt-1 mb-2">Langkah Senyap</h3>
+                            <p class="text-sm text-soft-muted line-clamp-2">Sebuah dinamika kehidupan perkotaan yang sunyi dan kontras. Sosok pejalan kaki yang melangkah di bawah kolong jembatan tol melambangkan perjalanan hidup seseorang yang tetap bergerak maju di tengah ruang urban yang kaku, sunyi, serta terabaikan.</p>
+                        </div>
+                    </div>
+                </div>
+           
+                    </h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Portfolio Card 4 (Photography) -->
+                    <div class="bg-white shape-card-3 p-4 shadow-sm border border-peach-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal">
+                        <div onclick="openModal('aset/model.JPG', 'Synchronized Mood', 'Sebuah statement piece visual tentang penyampaian mood. Keselarasan emosi antara subjek dan properti menciptakan kontras yang eye-catching di atas latar hangat bernuansa terracotta')" class="w-full h-48 bg-blue-50 rounded-2xl mb-4 overflow-hidden relative flex items-center justify-center cursor-pointer">
+                            <img src="aset/model.JPG" alt="Musim Gugur di Taman" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-pink-300/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-sm">
+                                <button class="bg-white text-pink-500 font-bold px-4 py-2 rounded-full text-sm shadow-md pointer-events-none">Lihat Foto</button>
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2">
+                            <span class="text-xs font-bold text-pink-400 uppercase tracking-wider">Model</span>
+                            <h3 class="text-lg font-bold text-soft-text mt-1 mb-2">Synchronized Mood</h3>
+                            <p class="text-sm text-soft-muted line-clamp-2">Sebuah statement piece visual tentang penyampaian mood. Keselarasan emosi antara subjek dan properti menciptakan kontras yang eye-catching di atas latar hangat bernuansa terracotta</p>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Card 5 (Photography) -->
+                    <div class="bg-white shape-card-1 p-4 shadow-sm border border-peach-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal" style="transition-delay: 100ms;">
+                        <div onclick="openModal('aset/PRODUK MAHKOTA.jpg', 'The Throne of Hype', 'Foto Produk yang dalam satu jepretan dramatis memadukan Mahkota Emas dan Uang mainan untuk menonjolkan estetika mewah bertema streetwear.')" class="w-full h-48 bg-green-50 rounded-xl mb-4 overflow-hidden relative flex items-center justify-center cursor-pointer">
+                            <img src="aset/PRODUK MAHKOTA.jpg" alt="Kopi Pagi Estetik" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-red-300/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-sm">
+                                <button class="bg-white text-red-500 font-bold px-4 py-2 rounded-full text-sm shadow-md pointer-events-none">Lihat Foto</button>
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2">
+                            <span class="text-xs font-bold text-red-400 uppercase tracking-wider">Produk</span>
+                            <h3 class="text-lg font-bold text-soft-text mt-1 mb-2">The Throne of Hype</h3>
+                            <p class="text-sm text-soft-muted line-clamp-2">Foto Produk yang dalam satu jepretan dramatis memadukan Mahkota Emas dan Uang mainan untuk menonjolkan estetika mewah bertema streetwear.</p>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Card 6 (Photography) -->
+                    <div class="bg-white shape-card-2 p-4 shadow-sm border border-peach-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group reveal" style="transition-delay: 200ms;">
+                        <div onclick="openModal('aset/Viewpoint .jpg', 'Glow from Below', 'keindahan kanopi alam dari permukaan tanah dengan memanfaatkan teknik backlighting matahari yang dramatis. Kontras siluet dedaunan, semburat bunga, dan efek sunburst menghadirkan perspektif visual yang segar dan artistik.')" class="w-full h-48 bg-purple-50 rounded-3xl rounded-tr-sm mb-4 overflow-hidden relative flex items-center justify-center cursor-pointer">
+                            <img src="aset/Viewpoint .jpg" alt="Sudut Kota Senja" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-peach-300/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-sm">
+                                <button class="bg-white text-peach-500 font-bold px-4 py-2 rounded-full text-sm shadow-md pointer-events-none">Lihat Foto</button>
+                            </div>
+                        </div>
+                        <div class="px-2 pb-2">
+                            <span class="text-xs font-bold text-peach-400 uppercase tracking-wider">Nature</span>
+                            <h3 class="text-lg font-bold text-soft-text mt-1 mb-2">Glow from Below</h3>
+                            <p class="text-sm text-soft-muted line-clamp-2">keindahan kanopi alam dari permukaan tanah dengan memanfaatkan teknik backlighting matahari yang dramatis. Kontras siluet dedaunan, semburat bunga, dan efek sunburst menghadirkan perspektif visual yang segar dan artistik.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-10 reveal">
+                    <a href="https://drive.google.com/drive/folders/1H-quYCxo0biZzryY5Lk4GkMgL_1gmrA5?usp=sharing" class="px-8 py-3 bg-white text-peach-400 font-bold rounded-full border-2 border-peach-200 hover:bg-peach-50 hover:shadow-sm transition-all duration-300 inline-flex items-center gap-2">
+                        Lihat Semua Karya Fotografi <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>            
+        </button>
+    </a>
+
+</div>
+             </div>
+            
+        </div>
+    </section>
+
+    <!-- Modal Lightbox (Tampilan Foto Utuh) -->
+    <div id="imageModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 p-4">
+        <div id="modalContent" class="bg-white rounded-[2.5rem] max-w-2xl w-full p-6 shadow-2xl transform scale-95 transition-transform duration-300 relative border-4 border-peach-100">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute -top-4 -right-4 w-12 h-12 bg-peach-400 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-peach-500 transition-all z-10">
+                <i class="ph ph-x text-2xl font-bold"></i>
+            </button>
+            
+            <!-- Image Full View -->
+            <div class="w-full h-72 sm:h-96 rounded-2xl overflow-hidden mb-4 bg-peach-50">
+                <img id="modalImg" src="" alt="Detail Karya" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Description -->
+            <h3 id="modalTitle" class="text-2xl font-extrabold text-soft-text mb-2"></h3>
+            <p id="modalDesc" class="text-soft-muted text-sm sm:text-base leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- Kontak (Contact) -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-peach-400 rounded-[3rem] p-8 md:p-16 text-white relative overflow-hidden shadow-xl reveal">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-peach-300 rounded-full mix-blend-screen opacity-50 transform translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-peach-500 rounded-full mix-blend-multiply opacity-30 transform -translate-x-1/4 translate-y-1/4"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Mari Berkolaborasi! 🚀</h2>
+                        <p class="text-peach-50 mb-8 text-lg">
+                            Punya ide proyek yang menarik atau sekadar ingin menyapa? Jangan ragu untuk mengirim pesan.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                    <i class="ph ph-envelope-simple text-xl"></i>
+                                </div>
+                                <span class="font-semibold">oribellavalentina@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                    <i class="ph ph-map-pin text-xl"></i>
+                                </div>
+                                <span class="font-semibold">Sidoarjo, Jawa Timur</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 mt-8">
+                            <a href="https://instagram.com/bel_larchives" class="w-12 h-12 bg-white text-peach-500 rounded-full flex items-center justify-center hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                                <i class="ph-fill ph-instagram-logo text-2xl"></i>
+                            </a>
+                            <a href="https://wa.me/6282229905198" class="w-12 h-12 bg-white text-peach-500 rounded-full flex items-center justify-center hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                                <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-3xl p-6 md:p-8 text-soft-text shadow-lg">
+                        <form action="https://mail.google.com/mail/?view=cm&fs=1&to=oribellavalentina@gmail.com" method="POST" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-bold text-soft-muted mb-1">Nama</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 rounded-full border border-peach-100 bg-peach-50/30 focus:outline-none focus:ring-2 focus:ring-peach-300 focus:border-transparent transition-all" placeholder="Nama Panggilanmu">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-bold text-soft-muted mb-1">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-full border border-peach-100 bg-peach-50/30 focus:outline-none focus:ring-2 focus:ring-peach-300 focus:border-transparent transition-all" placeholder="email@contoh.com">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-bold text-soft-muted mb-1">Pesan</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-3xl border border-peach-100 bg-peach-50/30 focus:outline-none focus:ring-2 focus:ring-peach-300 focus:border-transparent transition-all resize-none" placeholder="Ceritakan idemu di sini..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-peach-400 text-white font-bold rounded-full hover:bg-peach-500 transition-colors duration-300 mt-2 shadow-sm">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- JavaScript for Animations, Menu, and Lightbox Modal -->
+    <script>
+        // Modal Lightbox Functions
+        function openModal(imgSrc, title, desc) {
+            const modal = document.getElementById('imageModal');
+            const content = document.getElementById('modalContent');
+            const modalImg = document.getElementById('modalImg');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+
+            modalImg.src = imgSrc;
+            modalTitle.innerText = title;
+            modalDesc.innerText = desc;
+
+            modal.classList.remove('pointer-events-none');
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            const content = document.getElementById('modalContent');
+
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            modal.classList.add('pointer-events-none');
+
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+        }
+
+        // Close modal when clicking outside content area
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target.id === 'imageModal') {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking a link
+            const mobileLinks = menu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // Intersection Observer for Scroll Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+    <div class="custom-cursor" id="customCursor"></div>
+    <script>
+        const cursor = document.getElementById('customCursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        const clickableElements = document.querySelectorAll('a, button, [onclick], .cursor-pointer');
+        
+        clickableElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover');
+            });
+        });
+    </script>
+</section>  <!-- Footer -->
+    <footer class="py-8 text-center text-soft-muted text-sm">
+        <p>Dibuat oleh Oribella Clarisa Valentina <i class="ph-fill ph-heart text-peach-400 animate-pulse"></i>. &copy; 2026 Hak Cipta Dilindungi.</p>
+    </footer>
+</body>
+</html>
+</body>
+</html>
